@@ -5,9 +5,13 @@ const port = 3000;
 require('./config/database'); 
 const productRouter = require('./routes/productRouter');
 const paymentRouter = require('./routes/paymentRouter');
+const cors = require('cors')
 
 
 
+app.use(cors({
+  origin: '*'
+}))
 // Middleware to parse JSON requests
 app.use(express.json());
 
